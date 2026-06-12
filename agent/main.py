@@ -102,10 +102,13 @@ def search_local_docs(query: str, store: dict, top_k: int = TOP_K):
 def search_web(query: str, max_results: int = 4) -> list[dict]:
     """Search DuckDuckGo via ddgs and return list of {title, href, body}."""
     try:
-        from duckduckgo_search import DDGS
+        from ddgs import DDGS  # FIX: was 'duckduckgo_search', now 'ddgs'
         with DDGS() as ddgs:
             results = list(ddgs.text(query, max_results=max_results))
         return results
+    except ImportError:
+        print("   ⚠️  ddgs not installed. Run: pip install ddgs")
+        return []
     except Exception as e:
         print(f"   ⚠️  Web search failed: {e}")
         return []
@@ -145,6 +148,8 @@ def call_llamafile(system: str, user: str) -> str:
         return resp.json()["choices"][0]["message"]["content"].strip()
     except requests.exceptions.ConnectionError:
         return "[ERROR] llamafile is not running. Start it with: .\\qwen.exe --port 8086 --server"
+    except requests.exceptions.Timeout:
+        return "[ERROR] llamafile timed out. Make sure the server is running and responsive."
     except Exception as e:
         return f"[ERROR] LLM call failed: {e}"
 

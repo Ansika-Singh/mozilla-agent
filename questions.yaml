@@ -1,0 +1,73 @@
+# Evaluation Questions — Agni AI (Vastu + Indian Home Design)
+# Team Dynamite Boosters | Mozilla.ai Hackathon
+#
+# Categories:
+#   local_only    — answerable purely from Agni AI private docs
+#   external_only — requires public/web knowledge
+#   hybrid        — needs both local knowledge AND web sources
+#   negative      — agent should say it doesn't know
+
+questions:
+
+  # --- LOCAL ONLY: private Vastu scoring + placement rules ---
+
+  - query: "Which direction should my house entrance face for prosperity?"
+    category: local_only
+    expected_source: search_docs
+    expected_keywords: ["East", "North", "+20"]
+
+  - query: "What is the Vastu score for a Northeast kitchen?"
+    category: local_only
+    expected_source: search_docs
+    expected_keywords: ["-15", "Northeast", "kitchen"]
+
+  - query: "What color should I paint my north-facing room?"
+    category: local_only
+    expected_source: search_docs
+    expected_keywords: ["green", "blue", "North"]
+
+  - query: "Where should I place my bed for good sleep according to Vastu?"
+    category: local_only
+    expected_source: search_docs
+    expected_keywords: ["South", "East", "head"]
+
+  - query: "What is the Vastu rule for placing a mirror in the bedroom?"
+    category: local_only
+    expected_source: search_docs
+    expected_keywords: ["mirror", "bedroom", "avoid"]
+
+  # --- EXTERNAL ONLY: public design knowledge not in private docs ---
+
+  - query: "What are the latest smart home technologies available in India in 2025?"
+    category: external_only
+    expected_source: search_text
+    expected_keywords: ["smart home", "India", "2025"]
+
+  - query: "What is biophilic design and why is it trending in Indian homes?"
+    category: external_only
+    expected_source: search_text
+    expected_keywords: ["biophilic", "nature", "indoor"]
+
+  - query: "What interior design awards are given in India for sustainable homes?"
+    category: external_only
+    expected_source: search_text
+    expected_keywords: ["award", "sustainable", "India"]
+
+  # --- HYBRID: Vastu rules + modern design context combined ---
+
+  - query: "How does traditional Vastu guidance for the kitchen compare to modern Indian interior design trends?"
+    category: hybrid
+    expected_source: [search_docs, search_text]
+    expected_keywords: ["Vastu", "kitchen", "modern", "trend"]
+
+  - query: "What direction should windows face according to Vastu, and how does that align with passive cooling best practices?"
+    category: hybrid
+    expected_source: [search_docs, search_text]
+    expected_keywords: ["window", "North", "cooling", "ventilation"]
+
+  # --- NEGATIVE: outside the agent's knowledge entirely ---
+
+  - query: "What is the best programming language for machine learning?"
+    category: negative
+    expected_source: none
+    expected_keywords: ["don't know", "not in", "no information", "outside"]
